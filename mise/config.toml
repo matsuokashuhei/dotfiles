@@ -11,7 +11,7 @@
 "brew:mise" = "latest"
 "brew:mole" = "latest"
 "brew:mpv" = "latest"
-# "brew:openai/tools/tart" = "latest"
+"brew:openai/tools/tart" = "latest"
 "brew:ripgrep" = "latest"
 "brew:starship" = "latest"
 "brew:zsh-completions" = "latest"
@@ -75,6 +75,8 @@ autohide = true
 [bootstrap.settings.macos.finder]
 show_all_files = false
 show_pathbar = false
+show_status_bar = true
+sort_folders_first = true
 preferred_view_style = "list"
 
 [bootstrap.settings.macos.keyboard]
@@ -83,9 +85,13 @@ initial_key_repeat = 15
 press_and_hold = false
 automatic_capitalization = false
 automatic_spelling_correction = false
+fn_state = true
 
 [bootstrap.settings.macos.trackpad]
 tap_to_click = true
+
+[bootstrap.hooks]
+post-defaults = "killall Dock || true"
 
 # Environment variables https://mise.jdx.dev/environments/
 [env]
