@@ -9,6 +9,7 @@
 "~/.zprofile" = "~/.dotfiles/zprofile"
 "~/.zshrc" = "~/.dotfiles/zshrc"
 "~/.config/ghostty" = "~/.dotfiles/ghostty"
+"~/.config/git" = "~/.dotfiles/git"
 "~/.config/starship.toml" = "~/.dotfiles/starship.toml"
 
 [bootstrap.settings.macos.defaults]
