@@ -1,0 +1,43 @@
+[bootstrap.packages]
+"brew:awscli" = "latest"
+"brew:curl" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:ghq" = "latest"
+"brew:git" = "latest"
+"brew:jq" = "latest"
+"brew:mise" = "latest"
+"brew:ripgrep" = "latest"
+"brew:starship" = "latest"
+"brew:zsh-completions" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:font-blex-mono-nerd-font" = "latest"
+"brew-cask:font-ibm-plex-mono" = "latest"
+"brew-cask:font-jetbrains-mono" = "latest"
+"brew-cask:font-source-code-pro" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:hiddenbar" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:rectangle" = "latest"
+
+[tools]
+node = "lts"
+
+[dotfiles]
+"~/.agents/skills" = "~/.dotfiles/agents/skills"
+"~/.zshrc" = "~/.dotfiles/zshrc"
+
+[env]
+_.path = ["~/.docker/bin", "~/.local/bin", "/opt/homebrew/opt/curl/bin"]
+
+[shell_alias]
+gcloud = "docker run -i --volumes-from gcloud-config gcr.io/google.com/cloudsdktool/google-cloud-cli:stable gcloud"
+bq = "docker run -i --volumes-from gcloud-config gcr.io/google.com/cloudsdktool/google-cloud-cli:stable bq"
+cd-ghq = "cd $(ghq root)/$(ghq list | fzf)"
+
+
+[tasks]
+gh-stack.run = [
+  "gh extension install github/gh-stack",
+  "gh skill install github/gh-stack",
+]
