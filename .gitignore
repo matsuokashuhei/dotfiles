@@ -1,2 +1,2 @@
-ghostty/shaders/neon_clock_live.glsl
-ghostty/shaders/.neon_clock_live.*
+ghostty/shaders/neon_clock*_live.glsl
+ghostty/shaders/.neon_clock*_live.*

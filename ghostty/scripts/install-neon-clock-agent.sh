@@ -25,7 +25,7 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 Usage: $(basename "$0") [--uninstall]
 
 Installs and enables the macOS LaunchAgent ($LABEL) that runs
-sync-neon-clock.sh every minute to keep Ghostty's neon_clock_live.glsl
+sync-neon-clock.sh every minute to keep Ghostty's neon_clock_*_live.glsl
 synced to the current local time.
 EOF
   exit 0
@@ -68,7 +68,7 @@ cat > "$PLIST_PATH" <<EOF
 </plist>
 EOF
 
-# Generate neon_clock_live.glsl immediately so Ghostty can load it right away
+# Generate neon_clock_*_live.glsl immediately so Ghostty can load them right away
 "$SYNC_SCRIPT"
 
 # Register (or reload) the LaunchAgent idempotently

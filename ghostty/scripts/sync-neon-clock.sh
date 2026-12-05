@@ -4,25 +4,31 @@ set -euo pipefail
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
 CONFIG_FILE="$CONFIG_DIR/config.ghostty"
 SHADERS_DIR="$CONFIG_DIR/shaders"
-TEMPLATE="$SHADERS_DIR/neon_clock.glsl"
-OUT_FILE="$SHADERS_DIR/neon_clock_live.glsl"
-
-[[ -f "$TEMPLATE" ]] || exit 0
 
 HOUR="$(date +%-H)"
 MIN="$(date +%-M)"
-TMP_FILE="$(mktemp "$SHADERS_DIR/.neon_clock_live.XXXXXX")"
 
-sed \
-  -e "s/^#define CLOCK_LIVE_HOUR.*/#define CLOCK_LIVE_HOUR   $HOUR/" \
-  -e "s/^#define CLOCK_LIVE_MIN.*/#define CLOCK_LIVE_MIN    $MIN/" \
-  "$TEMPLATE" > "$TMP_FILE"
+updated=0
+for variant in neon_clock_hq neon_clock_lq; do
+  TEMPLATE="$SHADERS_DIR/${variant}.glsl"
+  OUT_FILE="$SHADERS_DIR/${variant}_live.glsl"
+  [[ -f "$TEMPLATE" ]] || continue
 
-mv -f "$TMP_FILE" "$OUT_FILE"
+  TMP_FILE="$(mktemp "$SHADERS_DIR/.${variant}_live.XXXXXX")"
+  sed \
+    -e "s/^#define CLOCK_LIVE_HOUR.*/#define CLOCK_LIVE_HOUR   $HOUR/" \
+    -e "s/^#define CLOCK_LIVE_MIN.*/#define CLOCK_LIVE_MIN    $MIN/" \
+    "$TEMPLATE" > "$TMP_FILE"
 
-# Reload Ghostty only if it is running and currently configured to use neon_clock_live.glsl
+  mv -f "$TMP_FILE" "$OUT_FILE"
+  updated=1
+done
+
+[[ "$updated" -eq 1 ]] || exit 0
+
+# Reload Ghostty only if it is running and currently configured to use a neon_clock*_live.glsl shader
 if [[ -f "$CONFIG_FILE" ]] \
-   && grep -qE '^[[:space:]]*custom-shader[[:space:]]*=.*neon_clock_live\.glsl' "$CONFIG_FILE" \
+   && grep -qE '^[[:space:]]*custom-shader[[:space:]]*=.*neon_clock(_(hq|lq))?_live\.glsl' "$CONFIG_FILE" \
    && pgrep -x ghostty >/dev/null 2>&1; then
   pkill -USR2 -x ghostty || true
 fi
