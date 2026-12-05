@@ -3,7 +3,7 @@
 eval "$(mise activate zsh)"
 
 fpath=(
-  /opt/homebrew/share/zsh-completions
+  $HOMEBREW_PREFIX/share/zsh-completions
   ~/.docker/completions
   $fpath
 )

@@ -4,6 +4,9 @@
 [bootstrap.repos]
 "~/.dotfiles" = { url = "git@github.com:matsuokashuhei/dotfiles.git", ref = "main" }
 
+[bootstrap.directories]
+"/opt/homebrew/share" = { mode = "0755" }
+
 [dotfiles]
 "~/.config/mise" = "~/.dotfiles/mise"
 "~/.zprofile" = "~/.dotfiles/zprofile"
