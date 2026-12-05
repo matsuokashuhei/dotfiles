@@ -12,8 +12,8 @@ font-thicken = true
 # Background transparency
 # background-opacity = 0.8
 # background-blur-radius = 20
-background-opacity = 0.5
-background-blur = macos-glass-regular
+# background-opacity = 0.5
+# background-blur = macos-glass-regular
 macos-titlebar-style = transparent
 
 # Dim unfocused pane
@@ -32,3 +32,12 @@ window-save-state = always
 # macOS settings
 macos-titlebar-style = tabs
 macos-option-as-alt = true
+
+# rain bokeh (inspired by https://github.com/mariuszostrowski/rain)
+# custom-shader = shaders/rain.glsl
+# custom-shader = shaders/skyscrapers.glsl
+custom-shader = shaders/neon_clock_live.glsl
+# custom-shader = shaders/newyork.glsl
+custom-shader-animation = always
+# background-opacity = 1.0
+# background-blur = false
