@@ -1,54 +1,5 @@
 # Bootstrap https://mise.jdx.dev/bootstrap.html
 [bootstrap.packages]
-"brew:awscli" = "latest"
-"brew:curl" = "latest"
-"brew:fzf" = "latest"
-"brew:gh" = "latest"
-"brew:ghq" = "latest"
-"brew:git" = "latest"
-"brew:jq" = "latest"
-"brew:mas" = "latest"
-"brew:mise" = "latest"
-"brew:mole" = "latest"
-"brew:mpv" = "latest"
-"brew:openai/tools/tart" = "latest"
-"brew:ripgrep" = "latest"
-"brew:starship" = "latest"
-"brew:xcodegen" = "latest"
-"brew:zsh-completions" = "latest"
-"brew-cask:1password-cli" = "latest"
-"brew-cask:brave-browser" = "latest"
-"brew-cask:chatgpt" = "latest"
-"brew-cask:cursor" = "latest"
-"brew-cask:docker-desktop" = "latest"
-"brew-cask:devin-cli" = "latest"
-"brew-cask:devin-desktop" = "latest"
-"brew-cask:finetune" = "latest"
-"brew-cask:font-blex-mono-nerd-font" = "latest"
-"brew-cask:font-ibm-plex-mono" = "latest"
-"brew-cask:font-jetbrains-mono" = "latest"
-"brew-cask:font-source-code-pro" = "latest"
-"brew-cask:google-gemini" = "latest"
-"brew-cask:google-chrome" = "latest"
-"brew-cask:ghostty" = "latest"
-"brew-cask:hiddenbar" = "latest"
-"brew-cask:linear" = "latest"
-"brew-cask:mpv" = "latest"
-"brew-cask:notion" = "latest"
-"brew-cask:opencode-desktop" = "latest"
-"brew-cask:raycast" = "latest"
-"brew-cask:rectangle" = "latest"
-"brew-cask:slack" = "latest"
-"brew-cask:spotify" = "latest"
-"brew-cask:tablepro" = "latest"
-# "brew-cask:utm" = "latest"
-"brew-cask:visual-studio-code" = "latest"
-"brew-cask:vlc" = "latest"
-"brew-cask:yaak" = "latest"
-"brew-cask:zed" = "latest"
-"mas:302584613" = "latest" # Kindle
-"mas:497799835" = "latest" # Xcode
-"mas:1480933944" = "latest" # Vimari
 
 [bootstrap.repos]
 "~/.dotfiles" = { url = "git@github.com:matsuokashuhei/dotfiles.git", ref = "main" }
@@ -57,16 +8,9 @@
 "~/.config/mise" = "~/.dotfiles/mise"
 "~/.zprofile" = "~/.dotfiles/zprofile"
 "~/.zshrc" = "~/.dotfiles/zshrc"
-"~/.config/devin/config.json" = "~/.dotfiles/devin/config.json"
-"~/.gemini/config/config.json" = "~/.dotfiles/gemini/config/config.json"
-"~/.gemini/config/mcp_config.json" = "~/.dotfiles/gemini/config/mcp_config.json"
-"~/.gemini/settings.json" = "~/.dotfiles/gemini/settings.json"
 "~/.config/ghostty" = "~/.dotfiles/ghostty"
 "~/.config/git" = "~/.dotfiles/git"
 "~/.config/starship.toml" = "~/.dotfiles/starship.toml"
-"~/.config/zed/settings.json" = "~/.dotfiles/zed/settings.json"
-"~/Library/Application Support/Cursor/User/keybindings.json" = "~/.dotfiles/cursor/keybindings.json"
-# "~/Library/Application Support/Rectangle/RectangleConfig.json" = "~/.dotfiles/RectangleConfig.json"
 
 [bootstrap.settings.macos.defaults]
 "com.apple.dock" = { autohide = true }
@@ -101,14 +45,12 @@ post-defaults = "killall Dock || true"
 
 # Environment variables https://mise.jdx.dev/environments/
 [env]
-_.path = ["~/.codeium/windsurf/bin", "~/.docker/bin", "~/.local/bin", "/opt/homebrew/opt/curl/bin"]
 
 # Shell aliases https://mise.jdx.dev/shell-aliases.html
 [shell_alias]
 ls = "ls -GF"
 ll = "ls -l"
 la = "ll -a"
-pod = "docker run --rm -it -v $PWD:/app cocoapods pod"
 
 [tasks.gh-stack]
 run = [

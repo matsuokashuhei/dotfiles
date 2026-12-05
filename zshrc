@@ -1,11 +1,13 @@
-eval "$(starship init zsh)"
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
 eval "$(mise activate zsh)"
 
-# fpath
-fpath=($(brew --prefix)/share/zsh-completions $fpath)
-fpath=(~/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
+fpath=(
+  /opt/homebrew/share/zsh-completions
+  ~/.docker/completions
+  $fpath
+)
+autoload -Uz compinit && compinit
 
-# fzf
-source <(fzf --zsh)
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
