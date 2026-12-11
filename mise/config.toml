@@ -1,6 +1,7 @@
-# Bootstrap https://mise.jdx.dev/bootstrap.html
-[bootstrap.packages]
+[vars]
+dotfiles_dir = "{{ config_source | canonicalize | dirname | dirname }}"
 
+# Bootstrap https://mise.jdx.dev/bootstrap.html
 [bootstrap.repos]
 "~/.dotfiles" = { url = "git@github.com:matsuokashuhei/dotfiles.git", ref = "main" }
 
@@ -44,6 +45,7 @@ fn_state = true
 tap_to_click = true
 
 [bootstrap.hooks]
+post-repos = "brew bundle --file={{ vars.dotfiles_dir }}/Brewfile"
 post-defaults = "killall Dock || true"
 
 # Environment variables https://mise.jdx.dev/environments/
@@ -54,6 +56,20 @@ post-defaults = "killall Dock || true"
 ls = "ls -GF"
 ll = "ls -l"
 la = "ll -a"
+
+[tasks.brew-bundle]
+description = "Install packages from Brewfile"
+dir = "{{ vars.dotfiles_dir }}"
+run = "brew bundle"
+
+[tasks.brew-upgrade]
+description = "Update Homebrew and upgrade packages"
+dir = "{{ vars.dotfiles_dir }}"
+run = [
+  "brew update",
+  "brew bundle",
+  "brew upgrade",
+]
 
 [tasks.gh-stack]
 run = [

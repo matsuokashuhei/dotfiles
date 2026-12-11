@@ -1,55 +1,4 @@
 # Bootstrap https://mise.jdx.dev/bootstrap.html
-[bootstrap.packages]
-"brew:awscli" = "latest"
-"brew:curl" = "latest"
-"brew:fzf" = "latest"
-"brew:gh" = "latest"
-"brew:ghq" = "latest"
-"brew:git" = "latest"
-"brew:jq" = "latest"
-"brew:mas" = "latest"
-"brew:mise" = "latest"
-"brew:mole" = "latest"
-"brew:mpv" = "latest"
-"brew:openai/tools/tart" = "latest"
-"brew:ripgrep" = "latest"
-"brew:starship" = "latest"
-"brew:xcodegen" = "latest"
-"brew:zsh-completions" = "latest"
-"brew-cask:1password-cli" = "latest"
-"brew-cask:brave-browser" = "latest"
-"brew-cask:chatgpt" = "latest"
-"brew-cask:cursor" = "latest"
-"brew-cask:docker-desktop" = "latest"
-"brew-cask:devin-cli" = "latest"
-"brew-cask:devin-desktop" = "latest"
-"brew-cask:finetune" = "latest"
-"brew-cask:font-blex-mono-nerd-font" = "latest"
-"brew-cask:font-ibm-plex-mono" = "latest"
-"brew-cask:font-jetbrains-mono" = "latest"
-"brew-cask:font-source-code-pro" = "latest"
-"brew-cask:google-gemini" = "latest"
-"brew-cask:google-chrome" = "latest"
-"brew-cask:ghostty" = "latest"
-"brew-cask:hiddenbar" = "latest"
-"brew-cask:linear" = "latest"
-"brew-cask:mpv" = "latest"
-"brew-cask:notion" = "latest"
-"brew-cask:opencode-desktop" = "latest"
-"brew-cask:raycast" = "latest"
-"brew-cask:rectangle" = "latest"
-"brew-cask:slack" = "latest"
-"brew-cask:spotify" = "latest"
-"brew-cask:tablepro" = "latest"
-# "brew-cask:utm" = "latest"
-"brew-cask:visual-studio-code" = "latest"
-"brew-cask:vlc" = "latest"
-"brew-cask:yaak" = "latest"
-"brew-cask:zed" = "latest"
-"mas:302584613" = "latest" # Kindle
-"mas:497799835" = "latest" # Xcode
-"mas:1480933944" = "latest" # Vimari
-
 [bootstrap.repos]
 "~/.dotfiles" = { url = "git@github.com:matsuokashuhei/dotfiles.git", ref = "main" }
 
@@ -95,9 +44,6 @@ fn_state = true
 
 [bootstrap.settings.macos.trackpad]
 tap_to_click = true
-
-[bootstrap.hooks]
-post-defaults = "killall Dock || true"
 
 # Environment variables https://mise.jdx.dev/environments/
 [env]
