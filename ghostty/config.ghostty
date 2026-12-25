@@ -6,6 +6,7 @@ theme = tokyonight
 # font-family = "IBM Plex Sans JP"
 font-family = "JetBrains Mono"
 font-family = "SF Mono Powerline"
+font-family = "Hiragino Sans"
 font-size = 11
 font-thicken = true
 
